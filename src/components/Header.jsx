@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react'
-import { nav, perfil } from '../data'
+import { perfil } from '../data'
 import { useActiveSection, useScrollProgress } from '../hooks'
+import { useLang } from '../lang.jsx'
 
-const ids = nav.map((n) => n.id)
+const ids = ['about', 'projects', 'skills', 'contact']
 
 export default function Header({ theme, onToggleTheme }) {
   const [open, setOpen] = useState(false)
+  const { t, toggle } = useLang()
+  const nav = t.nav
   const [scrolled, setScrolled] = useState(false)
   const active = useActiveSection(ids)
   const progress = useScrollProgress()
@@ -48,10 +51,19 @@ export default function Header({ theme, onToggleTheme }) {
           </ul>
 
           <button
+            className="icon-btn lang-toggle"
+            onClick={toggle}
+            aria-label={t.ui.cambiarIdioma}
+            title={t.ui.cambiarIdioma}
+          >
+            {t.ui.idiomaCorto}
+          </button>
+
+          <button
             className="icon-btn theme-toggle"
             onClick={onToggleTheme}
-            aria-label={theme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
-            title={theme === 'dark' ? 'Tema claro' : 'Tema oscuro'}
+            aria-label={theme === 'dark' ? t.ui.aClaro : t.ui.aOscuro}
+            title={theme === 'dark' ? t.ui.temaClaro : t.ui.temaOscuro}
           >
             {theme === 'dark' ? (
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" /></svg>
@@ -63,7 +75,7 @@ export default function Header({ theme, onToggleTheme }) {
           <button
             className={`menu-toggle ${open ? 'open' : ''}`}
             onClick={() => setOpen((o) => !o)}
-            aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+            aria-label={open ? t.ui.cerrarMenu : t.ui.abrirMenu}
             aria-expanded={open}
             aria-controls="nav-links"
           >

@@ -1,7 +1,10 @@
 import { useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
+import { useLang } from '../lang.jsx'
 
 // Visor de capturas en pantalla completa. Se maneja con flechas, Escape o deslizando en el celular.
 export default function Lightbox({ images, index, onClose, onChange }) {
+  const { t } = useLang()
   const closeRef = useRef(null)
   const touchX = useRef(null)
   const img = images[index]
@@ -23,7 +26,8 @@ export default function Lightbox({ images, index, onClose, onChange }) {
     }
   })
 
-  return (
+  // Portal: se dibuja en <body> para que no lo afecte la inclinación de las tarjetas
+  return createPortal(
     <div
       className="lightbox"
       role="dialog"
@@ -38,13 +42,14 @@ export default function Lightbox({ images, index, onClose, onChange }) {
         touchX.current = null
       }}
     >
-      <button ref={closeRef} className="lb-close" onClick={onClose} aria-label="Cerrar">×</button>
-      <button className="lb-nav lb-prev" onClick={prev} aria-label="Anterior">‹</button>
+      <button ref={closeRef} className="lb-close" onClick={onClose} aria-label={t.ui.cerrar}>×</button>
+      <button className="lb-nav lb-prev" onClick={prev} aria-label={t.ui.anterior}>‹</button>
       <figure key={img.src}>
         <img src={img.src} alt={img.alt} />
         <figcaption>{img.titulo} <span>{index + 1} / {images.length}</span></figcaption>
       </figure>
-      <button className="lb-nav lb-next" onClick={next} aria-label="Siguiente">›</button>
-    </div>
+      <button className="lb-nav lb-next" onClick={next} aria-label={t.ui.siguiente}>›</button>
+    </div>,
+    document.body,
   )
 }

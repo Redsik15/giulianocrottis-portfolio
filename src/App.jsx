@@ -7,11 +7,13 @@ import Contact from './components/Contact'
 import BackToTop from './components/BackToTop'
 import { perfil } from './data'
 import { useTheme } from './hooks'
+import { useLang } from './lang.jsx'
 
 const anio = new Date().getFullYear()
 
 export default function App() {
   const [theme, toggleTheme] = useTheme()
+  const { t } = useLang()
   return (
     <>
       <Header theme={theme} onToggleTheme={toggleTheme} />
@@ -23,7 +25,7 @@ export default function App() {
         <Contact />
       </main>
       <footer className="footer">
-        <p>&copy; {anio} {perfil.nombre}. Portfolio construido con React para mostrar mi trayectoria técnica.</p>
+        <p>&copy; {anio} {perfil.nombre}. {t.footer}</p>
       </footer>
       <BackToTop />
     </>
