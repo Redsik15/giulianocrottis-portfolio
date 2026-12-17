@@ -23,6 +23,7 @@ export default function Hero() {
       <div className="hero-bg" aria-hidden="true" />
       <div className="container hero-grid">
         <div className="hero-text">
+          <img className="hero-foto" src={perfil.foto} alt={perfil.nombre} width="112" height="112" />
           <p className="eyebrow">{h.hola}</p>
           <h1 className="display-title">
             <span className="name">{perfil.nombre}</span>.
