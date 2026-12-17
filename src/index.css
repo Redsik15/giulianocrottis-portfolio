@@ -133,6 +133,7 @@ button { font: inherit; cursor: pointer; }
 }
 .hero-grid { position: relative; display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; }
 
+.hero-foto { display: block; width: 112px; height: 112px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); box-shadow: 0 0 0 6px var(--accent-soft); margin-bottom: 18px; animation: rise 0.6s ease both; }
 .eyebrow { font-family: var(--mono); color: var(--accent); font-size: 1rem; margin-bottom: 6px; animation: rise 0.6s ease both; }
 .display-title { font-size: clamp(2.4rem, 5.5vw, 4rem); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; animation: rise 0.6s 0.1s ease both; }
 .name {

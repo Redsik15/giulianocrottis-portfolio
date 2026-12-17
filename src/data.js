@@ -9,6 +9,7 @@ const pro = (name) => `${base}proyectos/${name}`
 // Datos que no cambian con el idioma
 export const perfil = {
   nombre: 'Giuliano Crotti',
+  foto: `${base}perfil.jpg`,
   logo: 'Giuliano.dev',
   telefono: '092 219 373',
   github: 'https://github.com/Redsik15',
