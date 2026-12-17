@@ -26,12 +26,11 @@ export const perfil = {
 
 // Formulario de contacto (Web3Forms). Los mensajes llegan a tu email sin que
 // la dirección aparezca en la página ni en el código.
-// PENDIENTE: pegar acá la clave ("Access Key") que te manda web3forms.com.
-// Mientras esté vacía, el botón Enviar abre el programa de correo del visitante.
+// Clave ("Access Key") de web3forms.com. Es pública a propósito: solo sirve para enviarte mensajes.
 export const contacto = {
-  web3formsKey: '',
-  // Solo se usa mientras no haya clave. Cuando pongas la clave, dejalo vacío.
-  emailRespaldo: 'giulicrotti15@gmail.com',
+  web3formsKey: 'c09db17c-c30b-4cfa-b6f8-d6d3167d1eb8',
+  // Solo se usa si la clave está vacía.
+  emailRespaldo: '',
 }
 
 // Imágenes de proyectos (alt y título en los dos idiomas)
