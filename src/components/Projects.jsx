@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { enIdioma, sigeru } from '../data'
-import { useLang } from '../lang.jsx'
+import { useLang } from '../useLang'
 import Reveal from './Reveal'
 import Lightbox from './Lightbox'
 
@@ -27,9 +27,14 @@ function SiGeRUCard() {
         <ul className="chips">
           {s.tecnologias.map((x) => <li key={x}>{x}</li>)}
         </ul>
-        <a href={sigeru.enlace} target="_blank" rel="noreferrer" className="project-link">
-          {s.enlaceTexto} <span aria-hidden="true">→</span>
-        </a>
+        <div className="project-links">
+          <a href={sigeru.showroom} target="_blank" rel="noreferrer" className="project-link">
+            {s.showroomTexto} <span aria-hidden="true">→</span>
+          </a>
+          <a href={sigeru.enlace} target="_blank" rel="noreferrer" className="project-link">
+            {s.enlaceTexto} <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
 
       <div className="featured-media">
@@ -95,7 +100,20 @@ function ProjectCard({ p }) {
 
   return (
     <article className="card project-card" onMouseMove={tilt} onMouseLeave={untilt}>
-      {imagenes && (
+      {p.video && (
+        <video
+          className="project-video project-cover-video"
+          controls
+          preload="none"
+          playsInline
+          poster={p.video.poster}
+          aria-label={`${t.proyectosUi.video}: ${p.titulo}`}
+        >
+          <source src={p.video.src} type="video/mp4" />
+          {t.proyectosUi.sinVideo} <a href={p.video.src}>{t.proyectosUi.descargarlo}</a>.
+        </video>
+      )}
+      {!p.video && imagenes && (
         <button className="project-cover" onClick={() => setLb(0)} aria-label={t.proyectosUi.verImagenes(imagenes.length)}>
           <img src={imagenes[0].src} alt={imagenes[0].alt} loading="lazy" />
           <span className="cover-count">{t.proyectosUi.verImagenes(imagenes.length)}</span>

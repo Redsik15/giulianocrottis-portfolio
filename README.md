@@ -1,33 +1,77 @@
-# Portfolio de Giuliano Crotti (React + Vite)
+<div align="center">
 
-## Cómo verlo en tu computadora
-1. Instalar Node.js (versión 20 o más nueva) desde https://nodejs.org
-2. Abrir una terminal en esta carpeta y ejecutar:
-   ```
-   npm install
-   npm run dev
-   ```
-3. Abrir el enlace que aparece (normalmente http://localhost:5173).
+# Giuliano Crotti — Portfolio
 
-## Cómo generar la versión para subir a internet
+**Portfolio personal bilingüe (español / inglés) hecho con React + Vite y publicado en GitHub Pages.**
+
+[![Publicar en GitHub Pages](https://github.com/Redsik15/giulianocrottis-portfolio/actions/workflows/deploy.yml/badge.svg)](https://github.com/Redsik15/giulianocrottis-portfolio/actions/workflows/deploy.yml)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
+![oxlint](https://img.shields.io/badge/lint-oxlint-5b5bd6)
+![GitHub Pages](https://img.shields.io/badge/deploy-GitHub%20Pages-222?logo=github)
+
+### 🌐 [redsik15.github.io/giulianocrottis-portfolio](https://redsik15.github.io/giulianocrottis-portfolio/)
+
+</div>
+
+## Qué muestra
+
+| Sección | Contenido |
+|---|---|
+| **Inicio** | Presentación con texto que se escribe solo, terminal animada, foto y botón para descargar el CV (ES / EN). |
+| **Sobre mí** | Formación (ESI - UTU), proyecto de grado y qué estoy buscando. |
+| **Proyectos** | **SiGeRU** (proyecto de grado, destacado con video y capturas), **Chess Coach** y **Optimizador PC** (con video), La Guerra, RopaLoop, ejercicios PHP, redes/Linux y este portfolio. Filtros por categoría. |
+| **Habilidades** | Tecnologías usadas en los proyectos, agrupadas y filtrables. |
+| **Contacto** | Formulario (Web3Forms, sin exponer el email), teléfono y CV. |
+
+Detalles interactivos: tema oscuro/claro recordado, cambio de idioma (`?lang=es` / `?lang=en`), menú que marca la sección activa, barra de progreso de lectura, secciones que aparecen al hacer scroll, tarjetas con inclinación 3D, visor de capturas a pantalla completa (flechas, Escape o deslizar en el celular) y **videos que se cargan recién al tocar play** (`preload="none"` con póster).
+
+## Tecnologías
+
+| Tecnología | Uso |
+|---|---|
+| React 19 | Componentes y estado (idioma, tema, filtros, visor) |
+| Vite 8 | Desarrollo y build (`base: './'` para funcionar en cualquier subcarpeta) |
+| CSS propio | Variables para los dos temas, diseño responsive, animaciones |
+| oxlint | Linter (`npm run lint`) |
+| GitHub Actions + GitHub Pages | Build y publicación automáticos en cada push a `main` (`.github/workflows/deploy.yml`) |
+| Web3Forms | Envío del formulario de contacto |
+
+## Desarrollo
+
+Requisitos: Node.js 20 o más nuevo.
+
+```bash
+npm install
+npm run dev       # http://localhost:5173
+npm run lint
+npm run build     # genera dist/
+npm run preview   # sirve dist/ para revisarlo
 ```
-npm run build
-```
-Se crea la carpeta `dist/`. Esa carpeta es la página terminada: se puede subir tal cual a GitHub Pages, Netlify o Vercel.
-(El zip ya trae una carpeta `dist/` lista.)
 
 ## Dónde cambiar cada cosa
-- **Textos, enlaces, proyectos y habilidades:** `src/data.js` (no hace falta tocar nada más).
-- **LinkedIn:** en `src/data.js`, poner la URL en `linkedin: ''`. Mientras esté vacío, no se muestra.
-- **Colores:** al principio de `src/index.css` (tema oscuro arriba, tema claro en `[data-theme='light']`).
-- **Video y capturas de SiGeRU:** carpeta `public/sigeru/`.
 
-## Qué tiene de interactivo
-- Menú que marca la sección que estás viendo, barra de progreso de lectura y menú hamburguesa en el celular.
-- Botón para cambiar entre tema oscuro y claro (se recuerda).
-- Texto que se escribe solo y terminal animada en la portada.
-- Secciones que aparecen al hacer scroll.
-- Filtros en Proyectos y en Habilidades.
-- Tarjeta de SiGeRU con pestañas (video / capturas) y visor de capturas a pantalla completa (flechas, Escape o deslizar en el celular).
-- Tarjetas que se inclinan con el mouse.
-- Botón para copiar el email y botón de volver arriba.
+- **Textos, enlaces, proyectos y habilidades:** `src/data.js`, en los dos idiomas (`es` y `en`). No hace falta tocar los componentes.
+- **Agregar un video a un proyecto:** poné el `.mp4` y su póster `.jpg` en `public/proyectos/` y agregá `video: { src, poster }` al proyecto en `src/data.js` (ver el objeto `videos`).
+- **LinkedIn:** en `src/data.js`, `linkedin: ''`. Mientras esté vacío, no se muestra.
+- **Colores:** al principio de `src/index.css` (tema oscuro arriba, tema claro en `[data-theme='light']`).
+- **Video y capturas de SiGeRU:** `public/sigeru/`.
+
+## Estructura
+
+```
+├── index.html            # metadatos y vista previa al compartir (Open Graph)
+├── public/               # CV, foto, imágenes y videos de proyectos
+├── src/
+│   ├── data.js           # todo el contenido, en español e inglés
+│   ├── lang.jsx          # proveedor de idioma
+│   ├── useLang.js        # contexto + hook del idioma
+│   ├── hooks.js
+│   ├── components/       # Header, Hero, About, Projects, Skills, Contact, Lightbox…
+│   └── index.css
+└── .github/workflows/deploy.yml
+```
+
+## Autor
+
+**Giuliano Crotti** — [@Redsik15](https://github.com/Redsik15)

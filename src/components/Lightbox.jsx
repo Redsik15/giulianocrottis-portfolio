@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
-import { useLang } from '../lang.jsx'
+import { useLang } from '../useLang'
 
 // Visor de capturas en pantalla completa. Se maneja con flechas, Escape o deslizando en el celular.
 export default function Lightbox({ images, index, onClose, onChange }) {

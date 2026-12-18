@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useLang } from '../lang.jsx'
+import { useLang } from '../useLang'
 
 export default function BackToTop() {
   const [show, setShow] = useState(false)

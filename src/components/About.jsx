@@ -1,4 +1,4 @@
-import { useLang } from '../lang.jsx'
+import { useLang } from '../useLang'
 import Reveal from './Reveal'
 
 export default function About() {

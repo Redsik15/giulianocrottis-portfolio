@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { contacto, perfil } from '../data'
-import { useLang } from '../lang.jsx'
+import { useLang } from '../useLang'
 import Reveal from './Reveal'
 
 const tel = `tel:+598${perfil.telefono.replace(/\D/g, '').replace(/^0/, '')}`

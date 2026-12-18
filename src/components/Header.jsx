@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { perfil } from '../data'
 import { useActiveSection, useScrollProgress } from '../hooks'
-import { useLang } from '../lang.jsx'
+import { useLang } from '../useLang'
 
 const ids = ['about', 'projects', 'skills', 'contact']
 

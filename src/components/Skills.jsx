@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import Reveal from './Reveal'
-import { useLang } from '../lang.jsx'
+import { useLang } from '../useLang'
 
 export default function Skills() {
   const { t, lang } = useLang()

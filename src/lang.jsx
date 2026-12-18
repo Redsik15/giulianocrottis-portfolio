@@ -1,7 +1,6 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { textos } from './data'
-
-const LangContext = createContext(null)
+import { LangContext } from './useLang'
 
 // Idioma de la página: se recuerda en el navegador. La primera vez se elige
 // inglés solo si el navegador del visitante no está en español.
@@ -29,4 +28,3 @@ export function LangProvider({ children }) {
   return <LangContext.Provider value={{ lang, t, toggle }}>{children}</LangContext.Provider>
 }
 
-export const useLang = () => useContext(LangContext)

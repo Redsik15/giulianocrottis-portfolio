@@ -1,6 +1,6 @@
 import { perfil } from '../data'
 import { useTypewriter } from '../hooks'
-import { useLang } from '../lang.jsx'
+import { useLang } from '../useLang'
 
 function Typed({ roles, prefijo }) {
   const palabra = useTypewriter(roles)

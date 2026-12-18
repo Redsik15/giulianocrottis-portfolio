@@ -6,6 +6,12 @@ const base = import.meta.env.BASE_URL
 const sig = (name) => `${base}sigeru/${name}`
 const pro = (name) => `${base}proyectos/${name}`
 
+// Videos de proyectos: se cargan recién cuando el visitante toca play (preload="none").
+const videos = {
+  chessCoach: { src: pro('chess-coach-720p.mp4'), poster: pro('chess-coach-poster.jpg') },
+  optimizador: { src: pro('optimizador-pc-720p.mp4'), poster: pro('optimizador-pc-poster.jpg') },
+}
+
 // Datos que no cambian con el idioma
 export const perfil = {
   nombre: 'Giuliano Crotti',
@@ -16,8 +22,8 @@ export const perfil = {
   // PENDIENTE: poner la URL real de LinkedIn. Mientras esté vacío, el enlace no se muestra.
   linkedin: '',
   roles: {
-    es: ['Java', 'SQL', 'Linux', 'redes', 'Bash'],
-    en: ['Java', 'SQL', 'Linux', 'networking', 'Bash'],
+    es: ['Java', 'SQL', 'Linux', 'Node.js', 'React', 'PowerShell', 'redes', 'Bash'],
+    en: ['Java', 'SQL', 'Linux', 'Node.js', 'React', 'PowerShell', 'networking', 'Bash'],
   },
   cv: {
     es: `${base}cv/CV-Giuliano-Crotti-ES.pdf`,
@@ -112,6 +118,7 @@ const es = {
   categorias: [
     { id: 'todos', label: 'Todos' },
     { id: 'web', label: 'Desarrollo web' },
+    { id: 'apps', label: 'Apps y herramientas' },
     { id: 'java', label: 'Java' },
     { id: 'diseno', label: 'Análisis y diseño' },
     { id: 'redes', label: 'Redes y Linux' },
@@ -124,8 +131,27 @@ const es = {
     rol: 'Hice las interfaces del frontend, configuré el servidor Rocky Linux (red, SSH y respaldos), el despliegue, las políticas de seguridad y redes, la integración continua con GitHub Actions y la documentación técnica. Como éramos tres, también colaboré en el resto del sistema. Trabajamos con Scrum en tres sprints, de marzo a noviembre de 2026.',
     tecnologias: ['HTML5, CSS y JavaScript', 'PHP 8 (API REST, MVC)', 'MySQL 8', 'Rocky Linux y Docker', 'Git y GitHub Actions'],
     enlaceTexto: 'Ver el equipo en GitHub',
+    showroomTexto: 'Documentación, video y arquitectura',
   },
   proyectos: [
+    {
+      titulo: 'Chess Coach: entrenador de ajedrez con agentes',
+      categoria: 'web',
+      meta: '2026 · Proyecto personal',
+      descripcion: 'Entrenador personal para partidas de chess.com. Baja tus partidas, las analiza con Stockfish en tu propia computadora, encuentra tus errores repetidos y tus virtudes, y te arma ejercicios con posiciones de tus propias partidas con repetición espaciada. Vigila tus partidas en vivo, pero solo opina cuando terminan. Está organizado como un equipo de agentes (Scout, Analyst, Coach, Trainer, Narrator, Watcher y Orchestrator), con 80 tests y CI.',
+      etiquetas: ['Node.js', 'Express', 'Stockfish', 'chess.js', 'SSE', 'GitHub Actions'],
+      video: videos.chessCoach,
+      enlace: { url: 'https://github.com/Redsik15/chess-coach', texto: 'Ver el código' },
+    },
+    {
+      titulo: 'Optimizador PC: perfiles para Windows',
+      categoria: 'apps',
+      meta: '2026 · Proyecto personal',
+      descripcion: 'Con un clic (o un atajo de teclado) cambia la PC entera entre Gaming, Estudio y Normal: plan de energía, tema y color de Windows, barra de tareas, fondo de Wallpaper Engine, ventiladores de la GPU con MSI Afterburner, servicios en segundo plano, RAM, programas abiertos y sitios bloqueados. Incluye un limpiador de almacenamiento y todo se configura en un JSON.',
+      etiquetas: ['PowerShell', 'WinForms', 'C# (P/Invoke)', 'JSON', 'Windows'],
+      video: videos.optimizador,
+      enlace: { url: 'https://github.com/Redsik15/optimizador-pc', texto: 'Ver el código' },
+    },
     {
       titulo: 'La Guerra: juego de cartas en Java',
       categoria: 'java',
@@ -158,9 +184,9 @@ const es = {
     {
       titulo: 'Portafolio de Desarrollo',
       categoria: 'web',
-      descripcion: 'Este portafolio es el resultado de mi proceso de aprendizaje y se mantiene activo como mi presentación profesional. Está hecho con React, en español e inglés. Puedes ver más de mi trabajo en mi perfil de GitHub personal.',
-      etiquetas: ['React', 'CSS', 'Diseño responsive'],
-      enlace: { url: 'https://github.com/Redsik15', texto: 'Ver perfil' },
+      descripcion: 'Este portfolio es el resultado de mi proceso de aprendizaje y se mantiene activo como mi presentación profesional. Está hecho con React y Vite, en español e inglés, y se publica solo en GitHub Pages con GitHub Actions. Podés ver más de mi trabajo en mi perfil de GitHub.',
+      etiquetas: ['React', 'Vite', 'CSS', 'GitHub Actions', 'Diseño responsive'],
+      enlace: { url: 'https://github.com/Redsik15/giulianocrottis-portfolio', texto: 'Ver el código' },
     },
   ],
   habilidadesUi: { titulo: 'Habilidades Técnicas', filtroAria: 'Filtrar habilidades', todas: 'Todas' },
@@ -171,11 +197,20 @@ const es = {
     { nombre: 'JavaScript', grupo: 'Programación' },
     { nombre: 'PHP 8', grupo: 'Programación' },
     { nombre: 'MySQL 8', grupo: 'Programación' },
+    { nombre: 'Node.js', grupo: 'Programación' },
+    { nombre: 'Express', grupo: 'Programación' },
+    { nombre: 'React', grupo: 'Programación' },
+    { nombre: 'Vite', grupo: 'Programación' },
+    { nombre: 'C# / WinForms', grupo: 'Programación' },
+    { nombre: 'PowerShell', grupo: 'Sistemas y redes' },
     { nombre: 'Linux (Intermedio)', grupo: 'Sistemas y redes' },
+    { nombre: 'Rocky Linux', grupo: 'Sistemas y redes' },
     { nombre: 'BASH Scripts', grupo: 'Sistemas y redes' },
     { nombre: 'Diseño de Redes', grupo: 'Sistemas y redes' },
     { nombre: 'Docker', grupo: 'Sistemas y redes' },
+    { nombre: 'Nginx', grupo: 'Sistemas y redes' },
     { nombre: 'Git', grupo: 'Sistemas y redes' },
+    { nombre: 'GitHub Actions (CI/CD)', grupo: 'Sistemas y redes' },
     { nombre: 'Trabajo en Equipo', grupo: 'Personales' },
     { nombre: 'Adaptabilidad', grupo: 'Personales' },
     { nombre: 'Inglés (Intermedio)', grupo: 'Personales' },
@@ -253,6 +288,7 @@ const en = {
   categorias: [
     { id: 'todos', label: 'All' },
     { id: 'web', label: 'Web development' },
+    { id: 'apps', label: 'Apps & tools' },
     { id: 'java', label: 'Java' },
     { id: 'diseno', label: 'Analysis & design' },
     { id: 'redes', label: 'Networking & Linux' },
@@ -265,8 +301,27 @@ const en = {
     rol: 'I built the frontend interfaces, set up the Rocky Linux server (networking, SSH and backups), the deployment, the security and network policies, continuous integration with GitHub Actions and the technical documentation. As a team of three, I also helped with the rest of the system. We worked in Scrum across three sprints, from March to November 2026.',
     tecnologias: ['HTML5, CSS & JavaScript', 'PHP 8 (REST API, MVC)', 'MySQL 8', 'Rocky Linux & Docker', 'Git & GitHub Actions'],
     enlaceTexto: 'See the team on GitHub',
+    showroomTexto: 'Docs, video and architecture',
   },
   proyectos: [
+    {
+      titulo: 'Chess Coach: an agent-based chess trainer',
+      categoria: 'web',
+      meta: '2026 · Personal project',
+      descripcion: 'A personal trainer for chess.com games. It downloads your games, analyses them with Stockfish on your own computer, finds your recurring mistakes and your strengths, and builds spaced-repetition puzzles from positions in your own games. It watches your live games but only speaks once they are over. It is organised as a team of agents (Scout, Analyst, Coach, Trainer, Narrator, Watcher and Orchestrator), with 80 tests and CI.',
+      etiquetas: ['Node.js', 'Express', 'Stockfish', 'chess.js', 'SSE', 'GitHub Actions'],
+      video: videos.chessCoach,
+      enlace: { url: 'https://github.com/Redsik15/chess-coach', texto: 'View the code' },
+    },
+    {
+      titulo: 'Optimizador PC: Windows profiles',
+      categoria: 'apps',
+      meta: '2026 · Personal project',
+      descripcion: 'With one click (or a hotkey) it switches the whole PC between Gaming, Study and Normal: power plan, Windows theme and accent colour, taskbar, Wallpaper Engine wallpaper, GPU fans through MSI Afterburner, background services, RAM, open apps and blocked sites. It includes a storage cleaner and everything is configured in a JSON file.',
+      etiquetas: ['PowerShell', 'WinForms', 'C# (P/Invoke)', 'JSON', 'Windows'],
+      video: videos.optimizador,
+      enlace: { url: 'https://github.com/Redsik15/optimizador-pc', texto: 'View the code' },
+    },
     {
       titulo: 'La Guerra: a Java card game',
       categoria: 'java',
@@ -299,9 +354,9 @@ const en = {
     {
       titulo: 'Development Portfolio',
       categoria: 'web',
-      descripcion: 'This portfolio is the result of my learning process and stays live as my professional introduction. It is built with React, in Spanish and English. You can find more of my work on my GitHub profile.',
-      etiquetas: ['React', 'CSS', 'Responsive design'],
-      enlace: { url: 'https://github.com/Redsik15', texto: 'View profile' },
+      descripcion: 'This portfolio is the result of my learning process and stays live as my professional introduction. It is built with React and Vite, in Spanish and English, and deploys itself to GitHub Pages with GitHub Actions. You can find more of my work on my GitHub profile.',
+      etiquetas: ['React', 'Vite', 'CSS', 'GitHub Actions', 'Responsive design'],
+      enlace: { url: 'https://github.com/Redsik15/giulianocrottis-portfolio', texto: 'View the code' },
     },
   ],
   habilidadesUi: { titulo: 'Technical Skills', filtroAria: 'Filter skills', todas: 'All' },
@@ -312,11 +367,20 @@ const en = {
     { nombre: 'JavaScript', grupo: 'Programming' },
     { nombre: 'PHP 8', grupo: 'Programming' },
     { nombre: 'MySQL 8', grupo: 'Programming' },
+    { nombre: 'Node.js', grupo: 'Programming' },
+    { nombre: 'Express', grupo: 'Programming' },
+    { nombre: 'React', grupo: 'Programming' },
+    { nombre: 'Vite', grupo: 'Programming' },
+    { nombre: 'C# / WinForms', grupo: 'Programming' },
+    { nombre: 'PowerShell', grupo: 'Systems & networking' },
     { nombre: 'Linux (Intermediate)', grupo: 'Systems & networking' },
+    { nombre: 'Rocky Linux', grupo: 'Systems & networking' },
     { nombre: 'BASH Scripts', grupo: 'Systems & networking' },
     { nombre: 'Network Design', grupo: 'Systems & networking' },
     { nombre: 'Docker', grupo: 'Systems & networking' },
+    { nombre: 'Nginx', grupo: 'Systems & networking' },
     { nombre: 'Git', grupo: 'Systems & networking' },
+    { nombre: 'GitHub Actions (CI/CD)', grupo: 'Systems & networking' },
     { nombre: 'Teamwork', grupo: 'Soft skills' },
     { nombre: 'Adaptability', grupo: 'Soft skills' },
     { nombre: 'English (Intermediate)', grupo: 'Soft skills' },
@@ -345,4 +409,5 @@ export const sigeru = {
   portada: sig('sigeru-portada.jpg'),
   capturas: capturasSigeru,
   enlace: 'https://github.com/BCC-Code-Corp',
+  showroom: 'https://github.com/Redsik15/sigeru-showroom',
 }

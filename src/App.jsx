@@ -7,7 +7,7 @@ import Contact from './components/Contact'
 import BackToTop from './components/BackToTop'
 import { perfil } from './data'
 import { useTheme } from './hooks'
-import { useLang } from './lang.jsx'
+import { useLang } from './useLang'
 
 const anio = new Date().getFullYear()
 

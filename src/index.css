@@ -238,6 +238,8 @@ button { font: inherit; cursor: pointer; }
 .project-card:hover { border-color: var(--accent); }
 .project-card:hover::before { opacity: 1; }
 .project-card .project-link { margin-top: auto; padding-top: 14px; }
+.project-cover-video { margin: -6px 0 18px; border: 1px solid var(--border); object-fit: cover; }
+.project-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 
 .project-meta { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); margin-bottom: 6px; }
 .project-link { display: inline-flex; gap: 6px; font-weight: 600; text-decoration: none; }
