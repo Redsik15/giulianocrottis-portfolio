@@ -413,7 +413,7 @@ export const enIdioma = (imagenes, lang) =>
   imagenes.map((i) => ({ src: i.src, titulo: i.titulo[lang], alt: i.alt[lang] }))
 
 export const sigeru = {
-  video: `${base}sigeru/sigeru-demo-720p.mp4`,
+  video: `${base}sigeru/sigeru-720p.mp4`,
   portada: sig('sigeru-portada.jpg'),
   capturas: capturasSigeru,
   enlace: 'https://github.com/BCC-Code-Corp',
