@@ -48,6 +48,10 @@ const capturasSigeru = [
   { src: sig('sigeru-gestion-incidencias.jpg'), titulo: { es: 'Asignación de cuadrillas', en: 'Crew assignment' }, alt: { es: 'Tabla de gestión de incidencias con asignación de cuadrillas', en: 'Issue management table with crew assignment' } },
 ]
 
+const capturasTurnos = [
+  { src: pro('turnos-swagger.jpg'), titulo: { es: 'Documentación interactiva (Swagger UI)', en: 'Interactive docs (Swagger UI)' }, alt: { es: 'Swagger UI de Turnos API con los endpoints de autenticación, servicios, profesionales, disponibilidad y turnos', en: 'Turnos API Swagger UI listing the auth, services, professionals, availability and appointment endpoints' } },
+]
+
 const capturasGuerra = [
   { src: pro('laguerra-logo.jpg'), titulo: { es: 'Logo del juego', en: 'Game logo' }, alt: { es: 'Logo de La Guerra: dos cartas y dos espadas cruzadas', en: 'La Guerra logo: two cards and two crossed swords' } },
   { src: pro('laguerra-cartas.jpg'), titulo: { es: 'Mazo español de 48 cartas', en: '48-card Spanish deck' }, alt: { es: 'Cartas del mazo español usadas en el juego', en: 'Spanish deck cards used in the game' } },
@@ -113,7 +117,7 @@ const es = {
     video: 'Video demo', capturas: 'Capturas', verSigeru: 'Ver SiGeRU',
     sinVideo: 'Tu navegador no puede reproducir el video.', descargarlo: 'Descargalo acá',
     miRol: 'Mi rol',
-    verImagenes: (n) => `Ver ${n} imágenes`,
+    verImagenes: (n) => (n === 1 ? 'Ver imagen' : `Ver ${n} imágenes`),
   },
   categorias: [
     { id: 'todos', label: 'Todos' },
@@ -134,6 +138,15 @@ const es = {
     showroomTexto: 'Documentación, video y arquitectura',
   },
   proyectos: [
+    {
+      titulo: 'Turnos API: reservas para una barbería',
+      categoria: 'java',
+      meta: '2026 · Proyecto personal',
+      descripcion: 'API REST para reservar turnos: los clientes ven los horarios libres y reservan, los profesionales gestionan su agenda y el admin maneja el catálogo y las estadísticas. Login con JWT y roles, cálculo de disponibilidad con horarios y bloqueos, y turnos que no se pueden superponer ni aunque lleguen 8 reservas al mismo tiempo: lo garantiza PostgreSQL con una restricción EXCLUDE. 110 tests con Testcontainers (93 % de cobertura), Docker y CI.',
+      etiquetas: ['Java 21', 'Spring Boot 4', 'Spring Security (JWT)', 'PostgreSQL', 'Flyway', 'Testcontainers', 'Docker', 'GitHub Actions'],
+      imagenes: capturasTurnos,
+      enlace: { url: 'https://github.com/Redsik15/turnos-api', texto: 'Ver el código' },
+    },
     {
       titulo: 'Chess Coach: entrenador de ajedrez con agentes',
       categoria: 'web',
@@ -197,6 +210,8 @@ const es = {
     { nombre: 'JavaScript', grupo: 'Programación' },
     { nombre: 'PHP 8', grupo: 'Programación' },
     { nombre: 'MySQL 8', grupo: 'Programación' },
+    { nombre: 'Spring Boot', grupo: 'Programación' },
+    { nombre: 'PostgreSQL', grupo: 'Programación' },
     { nombre: 'Node.js', grupo: 'Programación' },
     { nombre: 'Express', grupo: 'Programación' },
     { nombre: 'React', grupo: 'Programación' },
@@ -287,7 +302,7 @@ const en = {
     video: 'Demo video', capturas: 'Screenshots', verSigeru: 'View SiGeRU',
     sinVideo: "Your browser can't play this video.", descargarlo: 'Download it here',
     miRol: 'My role',
-    verImagenes: (n) => `View ${n} images`,
+    verImagenes: (n) => (n === 1 ? 'View image' : `View ${n} images`),
   },
   categorias: [
     { id: 'todos', label: 'All' },
@@ -308,6 +323,15 @@ const en = {
     showroomTexto: 'Docs, video and architecture',
   },
   proyectos: [
+    {
+      titulo: 'Turnos API: barbershop booking',
+      categoria: 'java',
+      meta: '2026 · Personal project',
+      descripcion: 'REST API for booking appointments: clients see free slots and book, professionals manage their schedule and the admin handles the catalog and stats. JWT login with roles, availability built from working hours and time-off, and bookings that can never overlap, even with 8 simultaneous requests: PostgreSQL guarantees it with an EXCLUDE constraint. 110 tests with Testcontainers (93% coverage), Docker and CI.',
+      etiquetas: ['Java 21', 'Spring Boot 4', 'Spring Security (JWT)', 'PostgreSQL', 'Flyway', 'Testcontainers', 'Docker', 'GitHub Actions'],
+      imagenes: capturasTurnos,
+      enlace: { url: 'https://github.com/Redsik15/turnos-api', texto: 'View code' },
+    },
     {
       titulo: 'Chess Coach: an agent-based chess trainer',
       categoria: 'web',
@@ -371,6 +395,8 @@ const en = {
     { nombre: 'JavaScript', grupo: 'Programming' },
     { nombre: 'PHP 8', grupo: 'Programming' },
     { nombre: 'MySQL 8', grupo: 'Programming' },
+    { nombre: 'Spring Boot', grupo: 'Programming' },
+    { nombre: 'PostgreSQL', grupo: 'Programming' },
     { nombre: 'Node.js', grupo: 'Programming' },
     { nombre: 'Express', grupo: 'Programming' },
     { nombre: 'React', grupo: 'Programming' },
