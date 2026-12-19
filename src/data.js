@@ -52,6 +52,13 @@ const capturasTurnos = [
   { src: pro('turnos-swagger.jpg'), titulo: { es: 'Documentación interactiva (Swagger UI)', en: 'Interactive docs (Swagger UI)' }, alt: { es: 'Swagger UI de Turnos API con los endpoints de autenticación, servicios, profesionales, disponibilidad y turnos', en: 'Turnos API Swagger UI listing the auth, services, professionals, availability and appointment endpoints' } },
 ]
 
+const capturasHomelab = [
+  { src: pro('homelab-servidor.jpg'), titulo: { es: 'Dashboard del servidor', en: 'Server dashboard' }, alt: { es: 'Dashboard de Grafana con CPU, memoria, disco y carga del servidor', en: 'Grafana dashboard with server CPU, memory, disk and load' } },
+  { src: pro('homelab-turnos-api.jpg'), titulo: { es: 'Métricas de Turnos API', en: 'Turnos API metrics' }, alt: { es: 'Dashboard con pedidos por segundo, latencia p95 y turnos reservados, cancelados y rechazados', en: 'Dashboard with requests per second, p95 latency and booked, cancelled and rejected appointments' } },
+  { src: pro('homelab-disponibilidad.jpg'), titulo: { es: 'Disponibilidad de sitios', en: 'Site uptime' }, alt: { es: 'Sondas de disponibilidad con latencia y días hasta el vencimiento del certificado TLS', en: 'Uptime probes with latency and days until TLS certificate expiry' } },
+  { src: pro('homelab-alertas.jpg'), titulo: { es: 'Alertas', en: 'Alerts' }, alt: { es: 'Panel de alertas activas, historial y notificaciones recibidas', en: 'Active alerts, alert history and received notifications' } },
+]
+
 const capturasGuerra = [
   { src: pro('laguerra-logo.jpg'), titulo: { es: 'Logo del juego', en: 'Game logo' }, alt: { es: 'Logo de La Guerra: dos cartas y dos espadas cruzadas', en: 'La Guerra logo: two cards and two crossed swords' } },
   { src: pro('laguerra-cartas.jpg'), titulo: { es: 'Mazo español de 48 cartas', en: '48-card Spanish deck' }, alt: { es: 'Cartas del mazo español usadas en el juego', en: 'Spanish deck cards used in the game' } },
@@ -139,10 +146,19 @@ const es = {
   },
   proyectos: [
     {
+      titulo: 'Homelab Monitoring: observabilidad para un servidor',
+      categoria: 'redes',
+      meta: '2026 · Proyecto personal',
+      descripcion: 'Stack de monitoreo que se levanta con un solo docker compose: métricas del servidor y de cada contenedor, disponibilidad de sitios y vencimiento de certificados TLS, logs centralizados y 11 alertas con runbook que llegan por Alertmanager. Seis dashboards de Grafana hechos a mano, incluido uno con las métricas técnicas y de negocio de Turnos API. Alertas con tests unitarios, smoke test en CI, hardening de contenedores y guía de despliegue en Rocky Linux.',
+      etiquetas: ['Prometheus', 'Grafana', 'Loki', 'Alertmanager', 'Docker Compose', 'Rocky Linux', 'GitHub Actions'],
+      imagenes: capturasHomelab,
+      enlace: { url: 'https://github.com/Redsik15/homelab-monitoring', texto: 'Ver el código' },
+    },
+    {
       titulo: 'Turnos API: reservas para una barbería',
       categoria: 'java',
       meta: '2026 · Proyecto personal',
-      descripcion: 'API REST para reservar turnos: los clientes ven los horarios libres y reservan, los profesionales gestionan su agenda y el admin maneja el catálogo y las estadísticas. Login con JWT y roles, cálculo de disponibilidad con horarios y bloqueos, y turnos que no se pueden superponer ni aunque lleguen 8 reservas al mismo tiempo: lo garantiza PostgreSQL con una restricción EXCLUDE. 110 tests con Testcontainers (93 % de cobertura), Docker y CI.',
+      descripcion: 'API REST para reservar turnos: los clientes ven los horarios libres y reservan, los profesionales gestionan su agenda y el admin maneja el catálogo y las estadísticas. Login con JWT y roles, cálculo de disponibilidad con horarios y bloqueos, y turnos que no se pueden superponer ni aunque lleguen 8 reservas al mismo tiempo: lo garantiza PostgreSQL con una restricción EXCLUDE. Métricas para Prometheus, 121 tests con Testcontainers (94 % de cobertura), Docker y CI.',
       etiquetas: ['Java 21', 'Spring Boot 4', 'Spring Security (JWT)', 'PostgreSQL', 'Flyway', 'Testcontainers', 'Docker', 'GitHub Actions'],
       imagenes: capturasTurnos,
       enlace: { url: 'https://github.com/Redsik15/turnos-api', texto: 'Ver el código' },
@@ -223,6 +239,7 @@ const es = {
     { nombre: 'BASH Scripts', grupo: 'Sistemas y redes' },
     { nombre: 'Diseño de Redes', grupo: 'Sistemas y redes' },
     { nombre: 'Docker', grupo: 'Sistemas y redes' },
+    { nombre: 'Prometheus y Grafana', grupo: 'Sistemas y redes' },
     { nombre: 'Nginx', grupo: 'Sistemas y redes' },
     { nombre: 'Git', grupo: 'Sistemas y redes' },
     { nombre: 'GitHub Actions (CI/CD)', grupo: 'Sistemas y redes' },
@@ -324,10 +341,19 @@ const en = {
   },
   proyectos: [
     {
+      titulo: 'Homelab Monitoring: server observability',
+      categoria: 'redes',
+      meta: '2026 · Personal project',
+      descripcion: 'Monitoring stack deployed with a single docker compose: server and per-container metrics, site uptime and TLS certificate expiry, centralized logs and 11 alerts with runbooks routed through Alertmanager. Six hand-built Grafana dashboards, including one with Turnos API technical and business metrics. Unit-tested alert rules, CI smoke test, container hardening and a Rocky Linux deployment guide.',
+      etiquetas: ['Prometheus', 'Grafana', 'Loki', 'Alertmanager', 'Docker Compose', 'Rocky Linux', 'GitHub Actions'],
+      imagenes: capturasHomelab,
+      enlace: { url: 'https://github.com/Redsik15/homelab-monitoring', texto: 'View code' },
+    },
+    {
       titulo: 'Turnos API: barbershop booking',
       categoria: 'java',
       meta: '2026 · Personal project',
-      descripcion: 'REST API for booking appointments: clients see free slots and book, professionals manage their schedule and the admin handles the catalog and stats. JWT login with roles, availability built from working hours and time-off, and bookings that can never overlap, even with 8 simultaneous requests: PostgreSQL guarantees it with an EXCLUDE constraint. 110 tests with Testcontainers (93% coverage), Docker and CI.',
+      descripcion: 'REST API for booking appointments: clients see free slots and book, professionals manage their schedule and the admin handles the catalog and stats. JWT login with roles, availability built from working hours and time-off, and bookings that can never overlap, even with 8 simultaneous requests: PostgreSQL guarantees it with an EXCLUDE constraint. Prometheus metrics, 121 tests with Testcontainers (94% coverage), Docker and CI.',
       etiquetas: ['Java 21', 'Spring Boot 4', 'Spring Security (JWT)', 'PostgreSQL', 'Flyway', 'Testcontainers', 'Docker', 'GitHub Actions'],
       imagenes: capturasTurnos,
       enlace: { url: 'https://github.com/Redsik15/turnos-api', texto: 'View code' },
@@ -408,6 +434,7 @@ const en = {
     { nombre: 'BASH Scripts', grupo: 'Systems & networking' },
     { nombre: 'Network Design', grupo: 'Systems & networking' },
     { nombre: 'Docker', grupo: 'Systems & networking' },
+    { nombre: 'Prometheus & Grafana', grupo: 'Systems & networking' },
     { nombre: 'Nginx', grupo: 'Systems & networking' },
     { nombre: 'Git', grupo: 'Systems & networking' },
     { nombre: 'GitHub Actions (CI/CD)', grupo: 'Systems & networking' },
