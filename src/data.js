@@ -59,6 +59,11 @@ const capturasHomelab = [
   { src: pro('homelab-alertas.jpg'), titulo: { es: 'Alertas', en: 'Alerts' }, alt: { es: 'Panel de alertas activas, historial y notificaciones recibidas', en: 'Active alerts, alert history and received notifications' } },
 ]
 
+const capturasRag = [
+  { src: pro('rag-busqueda-claro.jpg'), titulo: { es: 'Búsqueda con fuentes', en: 'Search with sources' }, alt: { es: 'Asistente RAG mostrando los fragmentos encontrados con su fuente y su posición en la búsqueda vectorial y de texto', en: 'RAG assistant showing retrieved passages with their source and their rank in vector and text search' } },
+  { src: pro('rag-busqueda-oscuro.jpg'), titulo: { es: 'Tema oscuro', en: 'Dark theme' }, alt: { es: 'La misma búsqueda en tema oscuro', en: 'The same search in dark theme' } },
+]
+
 const capturasGuerra = [
   { src: pro('laguerra-logo.jpg'), titulo: { es: 'Logo del juego', en: 'Game logo' }, alt: { es: 'Logo de La Guerra: dos cartas y dos espadas cruzadas', en: 'La Guerra logo: two cards and two crossed swords' } },
   { src: pro('laguerra-cartas.jpg'), titulo: { es: 'Mazo español de 48 cartas', en: '48-card Spanish deck' }, alt: { es: 'Cartas del mazo español usadas en el juego', en: 'Spanish deck cards used in the game' } },
@@ -164,6 +169,15 @@ const es = {
       enlace: { url: 'https://github.com/Redsik15/turnos-api', texto: 'Ver el código' },
     },
     {
+      titulo: 'Asistente RAG: preguntale a mi documentación',
+      categoria: 'apps',
+      meta: '2026 · Proyecto personal',
+      descripcion: 'Chat que responde preguntas sobre la documentación de mis proyectos y cita la fuente exacta de cada afirmación; si la respuesta no está en los documentos, lo dice en vez de inventar. Búsqueda híbrida en PostgreSQL (pgvector con embeddings locales + texto completo en español, fusionados con RRF) y respuestas en streaming con la API de Claude y citas nativas. Evaluado con métricas de recuperación (recall@5 0,91, MRR 0,81), 47 tests, Docker y CI.',
+      etiquetas: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'API de Claude', 'RAG', 'Docker', 'GitHub Actions'],
+      imagenes: capturasRag,
+      enlace: { url: 'https://github.com/Redsik15/asistente-rag', texto: 'Ver el código' },
+    },
+    {
       titulo: 'Chess Coach: entrenador de ajedrez con agentes',
       categoria: 'web',
       meta: '2026 · Proyecto personal',
@@ -227,6 +241,7 @@ const es = {
     { nombre: 'PHP 8', grupo: 'Programación' },
     { nombre: 'MySQL 8', grupo: 'Programación' },
     { nombre: 'Spring Boot', grupo: 'Programación' },
+    { nombre: 'Python (FastAPI)', grupo: 'Programación' },
     { nombre: 'PostgreSQL', grupo: 'Programación' },
     { nombre: 'Node.js', grupo: 'Programación' },
     { nombre: 'Express', grupo: 'Programación' },
@@ -244,6 +259,7 @@ const es = {
     { nombre: 'Git', grupo: 'Sistemas y redes' },
     { nombre: 'GitHub Actions (CI/CD)', grupo: 'Sistemas y redes' },
     { nombre: 'Integración de IA (API de Claude)', grupo: 'Inteligencia artificial' },
+    { nombre: 'RAG: búsqueda híbrida y citas', grupo: 'Inteligencia artificial' },
     { nombre: 'Desarrollo asistido por IA (Claude Code)', grupo: 'Inteligencia artificial' },
     { nombre: 'Orquestación de agentes de IA', grupo: 'Inteligencia artificial' },
     { nombre: 'Voz y transcripción con IA (TTS, Whisper)', grupo: 'Inteligencia artificial' },
@@ -359,6 +375,15 @@ const en = {
       enlace: { url: 'https://github.com/Redsik15/turnos-api', texto: 'View code' },
     },
     {
+      titulo: 'RAG assistant: ask my documentation',
+      categoria: 'apps',
+      meta: '2026 · Personal project',
+      descripcion: 'Chat that answers questions about my projects\' documentation and cites the exact source of every claim; when the documents don\'t cover it, it says so instead of making things up. Hybrid search in PostgreSQL (pgvector with local embeddings + Spanish full-text, fused with RRF) and streamed answers from the Claude API with native citations. Evaluated with retrieval metrics (recall@5 0.91, MRR 0.81), 47 tests, Docker and CI.',
+      etiquetas: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'Claude API', 'RAG', 'Docker', 'GitHub Actions'],
+      imagenes: capturasRag,
+      enlace: { url: 'https://github.com/Redsik15/asistente-rag', texto: 'View code' },
+    },
+    {
       titulo: 'Chess Coach: an agent-based chess trainer',
       categoria: 'web',
       meta: '2026 · Personal project',
@@ -422,6 +447,7 @@ const en = {
     { nombre: 'PHP 8', grupo: 'Programming' },
     { nombre: 'MySQL 8', grupo: 'Programming' },
     { nombre: 'Spring Boot', grupo: 'Programming' },
+    { nombre: 'Python (FastAPI)', grupo: 'Programming' },
     { nombre: 'PostgreSQL', grupo: 'Programming' },
     { nombre: 'Node.js', grupo: 'Programming' },
     { nombre: 'Express', grupo: 'Programming' },
@@ -439,6 +465,7 @@ const en = {
     { nombre: 'Git', grupo: 'Systems & networking' },
     { nombre: 'GitHub Actions (CI/CD)', grupo: 'Systems & networking' },
     { nombre: 'AI integration (Claude API)', grupo: 'Artificial intelligence' },
+    { nombre: 'RAG: hybrid search and citations', grupo: 'Artificial intelligence' },
     { nombre: 'AI-assisted development (Claude Code)', grupo: 'Artificial intelligence' },
     { nombre: 'AI agent orchestration', grupo: 'Artificial intelligence' },
     { nombre: 'AI voice & transcription (TTS, Whisper)', grupo: 'Artificial intelligence' },
